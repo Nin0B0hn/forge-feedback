@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """Post-create pipeline for feedback tickets.
@@ -16,11 +16,11 @@ next step from running and never raises to the caller.
 
 Usage::
 
-    from velocityadapt_feedback.pipeline import run_post_create_pipeline
+    from forge_feedback.pipeline import run_post_create_pipeline
 
     await run_post_create_pipeline(
         ticket_id, author, payload, classification,
-        github_repo="velocityadapt/project-docs",
+        github_repo="owner/repo",
         github_token="ghp_...",
     )
 """
@@ -34,10 +34,10 @@ import uuid
 from pathlib import Path
 from typing import Any, Optional
 
-from velocityadapt_feedback.auth import FeedbackAuthor
-from velocityadapt_feedback.github_sink import GitHubTarget, create_feedback_issue
-from velocityadapt_feedback.inbox import write_inbox_event
-from velocityadapt_feedback.schemas import Classification, FeedbackCreate
+from forge_feedback.auth import FeedbackAuthor
+from forge_feedback.github_sink import GitHubTarget, create_feedback_issue
+from forge_feedback.inbox import write_inbox_event
+from forge_feedback.schemas import Classification, FeedbackCreate
 
 logger = logging.getLogger(__name__)
 

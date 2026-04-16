@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """FastAPI router factory for the feedback module.
@@ -10,7 +10,7 @@
 The factory pattern mirrors the fiware library (commit 2f86c25): the
 module defines routes but leaves framework wiring to the host. Callers
 pass in the ``get_current_user`` and ``get_db`` dependencies plus an
-optional ``on_created`` observer callback (used in velocityadapt for
+optional ``on_created`` observer callback (used by host apps for
 audit logging). No monorepo imports live in this file.
 """
 
@@ -22,16 +22,16 @@ from typing import Awaitable, Callable, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from velocityadapt_feedback.auth import FeedbackAuthor
-from velocityadapt_feedback.enums import FeedbackStatus, FeedbackType
-from velocityadapt_feedback.schemas import (
+from forge_feedback.auth import FeedbackAuthor
+from forge_feedback.enums import FeedbackStatus, FeedbackType
+from forge_feedback.schemas import (
     Classification,
     FeedbackCreate,
     FeedbackCreateResponse,
     FeedbackRead,
     FeedbackUpdate,
 )
-from velocityadapt_feedback.service import (
+from forge_feedback.service import (
     create_ticket,
     list_tickets,
     update_ticket,
@@ -40,7 +40,7 @@ from velocityadapt_feedback.service import (
 # Hook signature: async callable invoked after a successful create.
 # Receives (request, db, ticket_id, author, payload, classification). The
 # ``request`` and ``db`` arguments let host apps reuse their request-scoped
-# audit helpers (velocityadapt's ``app.audit.audit`` needs both). The
+# audit helpers (the host app's audit helper needs both). The
 # classification is passed through so hooks can forward it to downstream
 # event sinks without re-running the classifier or re-querying the DB.
 # Hosts that don't need specific arguments can ignore them.
@@ -69,10 +69,10 @@ def create_feedback_router(
         Host-provided dependency yielding an ``AsyncSession``.
     on_created:
         Optional awaitable invoked after successful ticket creation.
-        Used by velocityadapt to emit audit-log entries.
+        Used by the host app to emit audit-log entries.
     author_lookup_table, author_name_column:
         Table/column used to join the author display name into the list
-        endpoint. Defaults match velocityadapt's ``users.name``.
+        endpoint. Defaults to ``users.name``.
     """
     router = APIRouter(tags=["feedback"])
 

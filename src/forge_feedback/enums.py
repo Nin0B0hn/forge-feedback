@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """Enumerations for the feedback ticket system."""
@@ -35,13 +35,15 @@ class FeedbackPriority(str, Enum):
 
 
 class FeedbackCategory(str, Enum):
-    VIEWER = "viewer"
-    SIMULATION = "simulation"
-    CHAT = "chat"
+    FRONTEND = "frontend"
+    API = "api"
+    DATABASE = "database"
+    AI = "ai"
     DATA = "data"
     UI = "ui"
     AUTH = "auth"
     PERFORMANCE = "performance"
+    INTEGRATION = "integration"
     OTHER = "other"
 
 

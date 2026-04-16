@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 #!/usr/bin/env python3
@@ -11,8 +11,7 @@
 This script is settings-free: it reads its database URL from ``FEEDBACK_DB_URL``
 (falling back to ``DATABASE_URL``) and optionally talks to a live feedback
 REST API via ``FEEDBACK_API_URL`` + ``FEEDBACK_TOKEN``. It has no imports from
-the velocityadapt monorepo and is extracted verbatim by
-``scripts/extract-feedback-module.py``.
+the host application.
 
 Usage::
 
@@ -33,7 +32,7 @@ Connection
     where the operator has database credentials.
 
 ``DATABASE_URL`` (fallback)
-    Same semantics as above. Velocityadapt sets this in ``.env``.
+    Same semantics as above. Typically set in ``.env``.
 
 ``FEEDBACK_API_URL`` + ``FEEDBACK_TOKEN``
     When no DB URL is present, the CLI calls the feedback REST API using
@@ -56,7 +55,7 @@ from typing import Any, Iterable
 # ---------------------------------------------------------------------------
 
 def _resolve_db_url() -> str | None:
-    # Prefer explicit FEEDBACK_DB_URL; accept velocityadapt-style DATABASE_URL.
+    # Prefer explicit FEEDBACK_DB_URL; accept generic DATABASE_URL as fallback.
     url = os.environ.get("FEEDBACK_DB_URL") or os.environ.get("DATABASE_URL")
     if url and url.startswith("postgresql+asyncpg://"):
         url = "postgresql://" + url[len("postgresql+asyncpg://") :]

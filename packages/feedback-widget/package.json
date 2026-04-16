@@ -1,8 +1,8 @@
 {
-  "name": "@velocityadapt/feedback-widget",
-  "version": "0.1.0-alpha.1",
-  "description": "Reusable React feedback widget and admin page for the velocityadapt-feedback module.",
-  "license": "EUPL-1.2",
+  "name": "forge-feedback-widget",
+  "version": "0.1.0",
+  "description": "Reusable React feedback widget and admin page for the forge-feedback module.",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -46,11 +46,11 @@
     "bug-report",
     "react",
     "widget",
-    "civic-tech"
+    "agent-forge"
   ],
-  "homepage": "https://velocityadapt.de",
+  "homepage": "https://github.com/Nin0B0hn/forge-feedback",
   "repository": {
     "type": "git",
-    "url": "https://github.com/velocityadapt/velocityadapt-feedback"
+    "url": "https://github.com/Nin0B0hn/forge-feedback"
   }
 }

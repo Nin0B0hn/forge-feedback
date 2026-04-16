@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-// SPDX-License-Identifier: EUPL-1.2
+// SPDX-FileCopyrightText: 2026 Nino Bohn
+// SPDX-License-Identifier: MIT
 
 'use client';
 

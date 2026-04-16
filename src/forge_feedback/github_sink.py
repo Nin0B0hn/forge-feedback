@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """GitHub Issues event sink for feedback tickets (BL-140, Phase 1 extension).
@@ -30,8 +30,8 @@ from dataclasses import dataclass
 
 import httpx
 
-from velocityadapt_feedback.auth import FeedbackAuthor
-from velocityadapt_feedback.schemas import Classification, FeedbackCreate
+from forge_feedback.auth import FeedbackAuthor
+from forge_feedback.schemas import Classification, FeedbackCreate
 
 
 GITHUB_API = "https://api.github.com"
@@ -107,9 +107,8 @@ def _format_issue_body(
         "",
         "---",
         "",
-        "_Automatisch erstellt vom VelocityAdapt Feedback-Widget (BL-140). "
-        "Bearbeitung erfolgt durch Claude-Triage (BL-143) — siehe "
-        "`scripts/claude-inbox.py` und das `triage:pending` Label._",
+        "_Automatically created by forge-feedback. "
+        "See the `triage:pending` label for triage status._",
     ])
     return "\n".join(lines)
 

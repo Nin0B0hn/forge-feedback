@@ -3,25 +3,26 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "velocityadapt-feedback"
-version = "0.1.0a1"
+name = "forge-feedback"
+version = "0.1.0"
 description = "Reusable feedback ticket module for FastAPI applications — bug reports, suggestions and questions with keyword-based auto-classification."
 authors = [
-    { name = "VelocityAdapt Konsortium", email = "nino.bohn@uni-siegen.de" },
+    { name = "Nino Bohn", email = "smaugalot@gmail.com" },
 ]
-license = "EUPL-1.2"
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.11"
 keywords = [
     "feedback",
     "bug-tracker",
     "fastapi",
-    "civic-tech",
-    "smart-city",
+    "agent-forge",
+    "scaffolding",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -49,12 +50,12 @@ cli = [
 ]
 
 [project.scripts]
-feedback-tickets = "velocityadapt_feedback.cli:main"
+feedback-tickets = "forge_feedback.cli:main"
 
 [project.urls]
-Homepage = "https://velocityadapt.de"
-Repository = "https://github.com/velocityadapt/velocityadapt-feedback"
-Issues = "https://github.com/velocityadapt/velocityadapt-feedback/issues"
+Homepage = "https://github.com/Nin0B0hn/forge-feedback"
+Repository = "https://github.com/Nin0B0hn/forge-feedback"
+Issues = "https://github.com/Nin0B0hn/forge-feedback/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

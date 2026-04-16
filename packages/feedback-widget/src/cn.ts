@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-// SPDX-License-Identifier: EUPL-1.2
+// SPDX-FileCopyrightText: 2026 Nino Bohn
+// SPDX-License-Identifier: MIT
 //
 // Minimal classnames helper — no external deps. Accepts strings, falsy
 // values and nested arrays. Sufficient for the feedback widget/admin UI

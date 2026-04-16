@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """Claude-Inbox event sink for feedback tickets (BL-140, Phase 1).
@@ -31,8 +31,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from velocityadapt_feedback.auth import FeedbackAuthor
-from velocityadapt_feedback.schemas import Classification, FeedbackCreate
+from forge_feedback.auth import FeedbackAuthor
+from forge_feedback.schemas import Classification, FeedbackCreate
 
 
 # Resolve the default inbox directory.

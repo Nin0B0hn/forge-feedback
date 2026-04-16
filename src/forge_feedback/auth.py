@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """Author abstraction for the feedback module.
@@ -27,7 +27,7 @@ class FeedbackAuthor(Protocol):
     """Structural contract for the user submitting feedback.
 
     Any object exposing ``id`` and ``name`` attributes satisfies this
-    protocol — for example velocityadapt's ``app.modules.i.models.User``.
+    protocol — any ORM user model with ``id`` and ``name``.
     """
 
     id: AuthorId

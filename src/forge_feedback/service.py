@@ -1,15 +1,15 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """Framework-independent service layer for feedback tickets.
 
 No FastAPI imports, no authentication logic, no audit side effects here.
 The host application wires these functions into its request/response
-cycle (see ``router.py`` for the velocityadapt-specific factory).
+cycle (see ``router.py`` for the host-specific factory).
 """
 
 from __future__ import annotations
@@ -20,16 +20,16 @@ from datetime import datetime, timezone
 from sqlalchemy import select, text as sa_text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from velocityadapt_feedback.auth import AuthorId, FeedbackAuthor
-from velocityadapt_feedback.classifier import classify_feedback
-from velocityadapt_feedback.enums import (
+from forge_feedback.auth import AuthorId, FeedbackAuthor
+from forge_feedback.classifier import classify_feedback
+from forge_feedback.enums import (
     FeedbackPriority,
     FeedbackStatus,
     FeedbackType,
     TERMINAL_STATUSES,
 )
-from velocityadapt_feedback.models import FeedbackTicket
-from velocityadapt_feedback.schemas import (
+from forge_feedback.models import FeedbackTicket
+from forge_feedback.schemas import (
     Classification,
     FeedbackCreate,
     FeedbackRead,
@@ -95,7 +95,7 @@ async def list_tickets(
 
     The author join is expressed as raw SQL so the module stays portable:
     the caller can point at any table/column that holds a user's display
-    name. In velocityadapt that is ``users.name``.
+    name. Defaults to ``users.name``.
     """
     conditions = ""
     params: dict = {"lim": limit}

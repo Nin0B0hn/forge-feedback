@@ -1,17 +1,17 @@
-# SPDX-FileCopyrightText: 2026 VelocityAdapt Konsortium
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026 Nino Bohn
+# SPDX-License-Identifier: MIT
 #
-# This file is part of velocityadapt-feedback, released under the
-# European Union Public Licence 1.2 (EUPL-1.2). See LICENSE.txt in
+# This file is part of forge-feedback, released under the
+# MIT licence. See LICENSE.txt in
 # the project root for the full licence text.
 
 """SQLAlchemy model for feedback tickets.
 
-Schema matches migration ``014_feedback_tickets.py``. The ``project_id``
+Schema matches migration ``001_initial.py``. The ``project_id``
 and ``author_id`` columns are declared without ``ForeignKey`` targets in
 the model itself so the module remains portable — the underlying
 migration keeps the real FKs at the database level when used inside
-velocityadapt.
+the host application.
 """
 
 from __future__ import annotations
