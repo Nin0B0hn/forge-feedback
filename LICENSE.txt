@@ -1,0 +1,31 @@
+This project is licensed under the European Union Public Licence 1.2
+(EUPL-1.2).
+
+SPDX-License-Identifier: EUPL-1.2
+
+The full licence text is available at:
+https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+
+A copy of the EUPL-1.2 is distributed with this repository. Until that
+copy is embedded here inline, the canonical version at the URL above
+governs. All rights and obligations described in the EUPL-1.2 apply to
+any use, modification, or distribution of this software.
+
+Copyright (c) 2026 VelocityAdapt Konsortium
+
+Licensed under the EUPL, Version 1.2 only (the "Licence"); you may
+not use this work except in compliance with the Licence. You may
+obtain a copy of the Licence at the URL above.
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Licence is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied. See the Licence for the specific language governing
+permissions and limitations under the Licence.
+
+NOTE TO REPOSITORY MAINTAINERS:
+Before the first public v0.1.0 release, the full verbatim EUPL-1.2
+text should be embedded directly in this file (both the preamble and
+all clauses). The canonical source is available in all 23 EU
+languages at the URL above. Rendering and inclusion is a one-time
+operation for compliance.
